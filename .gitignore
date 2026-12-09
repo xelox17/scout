@@ -1,0 +1,36 @@
+# Données lourdes : jamais dans Git
+data/*
+!data/.gitkeep
+models/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.parquet
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Divers
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

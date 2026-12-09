@@ -1,0 +1,23 @@
+# Seuils des règles d'actions (V1). Toutes les distances en mètres, durées en secondes.
+# Modifiables depuis l'écran Réglages à partir de l'étape 3.
+
+[possession]
+max_distance_m = 1.5        # joueur le plus proche du ballon sous ce seuil
+min_duration_s = 0.24       # pendant au moins cette durée
+
+[pass]
+min_ball_travel_m = 4.0     # le ballon doit parcourir au moins cette distance
+
+[dribble]
+opponent_radius_m = 2.0     # adversaire considéré comme « proche »
+
+[shot]
+min_ball_speed_kmh = 45.0   # ballon rapide…
+max_angle_to_goal_deg = 25  # …et orienté vers le but adverse
+
+[acceleration]
+min_speed_kmh = 21.0        # seuil de sprint
+min_duration_s = 1.0
+
+[sanity]
+max_player_speed_kmh = 36.0 # au-delà : erreur de suivi, valeur écartée

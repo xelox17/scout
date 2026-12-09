@@ -1,0 +1,228 @@
+/*
+ * Scout — design tokens (source unique).
+ * Tailwind v4 se configure en CSS : ce fichier remplace `tailwind.config`.
+ * Les noms suivent la convention shadcn/ui (primary, muted, border…) pour que
+ * `pnpm dlx shadcn add <composant>` reste compatible. Le bleu Apple est `primary`.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Clair ---------- */
+:root,
+.light {
+  color-scheme: light;
+
+  --background: #f5f5f7; /* fond de page gris */
+  --foreground: #1d1d1f;
+  --card: #ffffff; /* cartes blanches */
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --surface: #ffffff; /* zones blanches pleine largeur */
+
+  --primary: #0071e3; /* unique accent, avec parcimonie */
+  --primary-hover: #0077ed;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e8e8ed; /* bouton secondaire, piste de progression */
+  --secondary-foreground: #1d1d1f;
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --subtle: #86868b; /* texte tertiaire */
+  --accent: #f5f5f7; /* survol (sens shadcn) */
+  --accent-foreground: #1d1d1f;
+
+  --border: #d2d2d7;
+  --input: #d2d2d7;
+  --ring: #0071e3;
+
+  --positive: #248a3d;
+  --destructive: #e30000;
+  --warning: #b25000;
+
+  --nav: rgb(245 245 247 / 0.72);
+  --shadow-card: 0 14px 30px rgb(0 0 0 / 0.08);
+  --shadow-card-hover: 0 20px 40px rgb(0 0 0 / 0.11);
+  --shadow-pop: 0 10px 40px rgb(0 0 0 / 0.14);
+}
+
+/* ---------- Sombre ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #000000;
+  --foreground: #f5f5f7;
+  --card: #161617;
+  --card-foreground: #f5f5f7;
+  --popover: #1d1d1f;
+  --popover-foreground: #f5f5f7;
+  --surface: #161617;
+
+  --primary: #2997ff;
+  --primary-hover: #47a6ff;
+  --primary-foreground: #ffffff;
+
+  --secondary: #2c2c2e;
+  --secondary-foreground: #f5f5f7;
+  --muted: #1d1d1f;
+  --muted-foreground: #a1a1a6;
+  --subtle: #86868b;
+  --accent: #232325;
+  --accent-foreground: #f5f5f7;
+
+  --border: #424245;
+  --input: #424245;
+  --ring: #2997ff;
+
+  --positive: #30d158;
+  --destructive: #ff453a;
+  --warning: #ff9f0a;
+
+  --nav: rgb(22 22 23 / 0.72);
+  --shadow-card: 0 14px 30px rgb(0 0 0 / 0.5);
+  --shadow-card-hover: 0 20px 40px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 10px 40px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", system-ui,
+    sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-nav: var(--nav);
+
+  /* Rayons : cartes 18 à 28 px */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-pop: var(--shadow-pop);
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Typographie ---------- */
+@utility text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+@utility text-title-1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+@utility text-title-2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.17;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility text-title-3 {
+  font-size: 1.1875rem;
+  line-height: 1.26;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility text-body {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+@utility text-callout {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+@utility text-caption {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+@utility text-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--ring) 55%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
